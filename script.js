@@ -875,3 +875,70 @@ searchInput.addEventListener("focus", () => {
     setDropdownVisible(true);
   }
 });
+
+/* =========================
+   JEU UNITY SURPRISE
+========================= */
+const openGameBtn = document.getElementById("openGameBtn");
+const gameModal = document.getElementById("gameModal");
+const closeGameBtn = document.getElementById("closeGameBtn");
+const gamePasswordForm = document.getElementById("gamePasswordForm");
+const gamePasswordInput = document.getElementById("gamePassword");
+const gamePasswordError = document.getElementById("gamePasswordError");
+const unityGameFrame = document.getElementById("unityGameFrame");
+
+// Le jeu doit être publié dans le dossier "jeu" à la racine du site.
+const UNITY_GAME_URL = "./jeu/index.html";
+
+// Mot de passe de la surprise. Attention : il est visible dans le code source du site.
+const GAME_PASSWORD = "amanyisthecutest";
+
+openGameBtn.addEventListener("click", () => {
+  gameModal.classList.add("is-open");
+  gamePasswordForm.style.display = "block";
+  unityGameFrame.classList.remove("is-visible");
+  gamePasswordError.textContent = "";
+  gamePasswordInput.value = "";
+  gamePasswordInput.focus();
+});
+
+function closeGameModal() {
+  gameModal.classList.remove("is-open");
+  gamePasswordInput.value = "";
+  gamePasswordError.textContent = "";
+
+  // Décharge le jeu lorsqu'on ferme la fenêtre.
+  unityGameFrame.src = "about:blank";
+  unityGameFrame.classList.remove("is-visible");
+  gamePasswordForm.style.display = "block";
+}
+
+closeGameBtn.addEventListener("click", closeGameModal);
+
+gameModal.addEventListener("click", (event) => {
+  if (event.target === gameModal) {
+    closeGameModal();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && gameModal.classList.contains("is-open")) {
+    closeGameModal();
+  }
+});
+
+gamePasswordForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (gamePasswordInput.value === GAME_PASSWORD) {
+    gamePasswordError.textContent = "";
+    gamePasswordForm.style.display = "none";
+
+    // Le jeu n'est chargé qu'après le bon mot de passe.
+    unityGameFrame.src = UNITY_GAME_URL;
+    unityGameFrame.classList.add("is-visible");
+  } else {
+    gamePasswordError.textContent = "Ce n'est pas le bon mot de passe, réessaie ♡";
+    gamePasswordInput.select();
+  }
+});
