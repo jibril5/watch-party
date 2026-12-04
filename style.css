@@ -793,3 +793,75 @@ body.vjs-full-window .video-wrapper {
   }
 }
 
+
+/* =========================
+   FENÊTRE SURPRISE ROSE POUDRÉ
+========================= */
+
+.game-modal-panel {
+  background: #fce8ed;
+  border: 1px solid #f4c6d2;
+  border-radius: 22px;
+  box-shadow: 0 25px 80px rgba(100, 40, 60, 0.3);
+}
+
+/* En-tête */
+.game-modal-header {
+  background: #f8d8e1;
+  color: #99566c;
+  border-bottom: 1px solid #f1c2d0;
+}
+
+.game-modal-header h2 {
+  color: #99566c;
+}
+
+/* Bouton fermer */
+.game-modal-close {
+  background: #f1bdcd;
+  color: #99566c;
+  border-radius: 12px;
+}
+
+.game-modal-close:hover {
+  background: #eaa5ba;
+}
+
+/* Texte du mot de passe */
+.game-password-area p {
+  color: #99566c;
+}
+
+/* Champ du mot de passe */
+.game-password-area input {
+  background: #fff7f9;
+  border: 1px solid #edbdcb;
+  color: #8f5267;
+}
+
+.game-password-area input::placeholder {
+  color: #c18b9d;
+}
+
+.game-password-area input:focus {
+  border-color: #e58ba7;
+  box-shadow: 0 0 0 4px rgba(229, 139, 167, 0.18);
+}
+
+/* Bouton ouvrir */
+.game-password-area .surprise-btn {
+  background: linear-gradient(135deg, #ed9db5, #d77fa1);
+  color: white;
+  box-shadow: 0 8px 20px rgba(215, 127, 161, 0.25);
+}
+
+/* Erreur */
+.game-password-error {
+  color: #c45c7b;
+}
+
+/* Fond derrière la fenêtre */
+.game-modal {
+  background: rgba(75, 35, 50, 0.55);
+}
+
