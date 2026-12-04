@@ -689,3 +689,107 @@ body.vjs-full-window .video-wrapper {
     padding: 20px 14px;
   }
 }
+
+
+/* =========================
+   PETITE LETTRE ROMANTIQUE
+========================= */
+
+.surprise-card {
+  margin: 0 auto 24px;
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Enveloppe */
+.love-letter {
+  position: relative;
+  flex: 0 0 auto;
+  width: 110px;
+  height: 76px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: #f8cbd6;
+  cursor: pointer;
+  overflow: visible;
+  box-shadow: 0 8px 22px rgba(80, 30, 50, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Désactive l'effet des boutons globaux */
+.love-letter::before {
+  display: none;
+}
+
+.love-letter:hover {
+  transform: translateY(-7px) rotate(-3deg) scale(1.05);
+  box-shadow: 0 14px 28px rgba(80, 30, 50, 0.3);
+}
+
+/* Papier de l'enveloppe */
+.letter-paper {
+  position: absolute;
+  inset: 5px;
+  background: #fff1f4;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+/* Rabat triangulaire */
+.letter-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #f4b4c5;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform 0.45s ease;
+}
+
+/* Petit cœur au centre */
+.letter-heart {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -35%);
+  color: #e8799c;
+  font-size: 23px;
+  text-shadow: 0 2px 4px rgba(150, 50, 80, 0.15);
+  transition: transform 0.3s ease;
+}
+
+/* Effet au survol */
+.love-letter:hover .letter-heart {
+  transform: translate(-50%, -35%) scale(1.2);
+}
+
+/* Petite animation à l'ouverture */
+.love-letter:active .letter-flap {
+  transform: rotateX(180deg);
+}
+
+.love-letter:focus-visible {
+  outline: 3px solid #e8799c;
+  outline-offset: 6px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .surprise-card {
+    padding: 22px 10px;
+  }
+
+  .love-letter {
+    width: 95px;
+    height: 66px;
+  }
+}
+
